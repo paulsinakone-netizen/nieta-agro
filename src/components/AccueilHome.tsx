@@ -397,36 +397,4 @@ export function AccueilHome() {
               </h2>
               <p className="mt-0.5 text-xs font-medium text-slate-500 lg:text-sm">
                 Dernières offres publiées sur Nièta Agro
-              </p>
-            </div>
-            <Link
-              to="/explorer"
-              className="inline-flex shrink-0 items-center gap-1 text-sm font-bold text-emerald-700 transition-colors hover:text-emerald-800"
-            >
-              Voir tout <ChevronRight className="h-4 w-4" aria-hidden />
-            </Link>
-          </div>
-          {featured.length > 0 ? (
-            <MotionStagger className="grid min-h-0 w-full flex-1 grid-cols-1 items-stretch gap-4 md:grid-cols-5">
-              {featured.map((a) => (
-                <MotionItem key={a.id} className="flex min-h-0 min-w-0 w-full flex-col">
-                  <AnnonceCard annonce={a} compact featured />
-                </MotionItem>
-              ))}
-            </MotionStagger>
-          ) : (
-            <div className="rounded-2xl border border-dashed border-slate-200/80 bg-white px-6 py-6 text-center">
-              <p className="text-sm font-semibold text-slate-600">Aucune annonce récente pour le moment.</p>
-              <Link
-                to="/explorer"
-                className="mt-3 inline-flex text-sm font-bold text-emerald-700 hover:text-emerald-800"
-              >
-                Explorer le marché
-              </Link>
-            </div>
-          )}
-        </section>
-      </MotionFade>
-    </section>
-  );
-}
+              </p
