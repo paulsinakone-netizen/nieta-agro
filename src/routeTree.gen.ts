@@ -10,33 +10,275 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AccueilRouteImport } from './routes/accueil'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ExplorerRouteImport } from './routes/explorer'
+import { Route as FavorisRouteImport } from './routes/favoris'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as MeteoRouteImport } from './routes/meteo'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as PanierRouteImport } from './routes/panier'
+import { Route as ReelsRouteImport } from './routes/reels'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedCooperativeRouteImport } from './routes/_authenticated/cooperative'
+import { Route as AuthenticatedMesAnnoncesRouteImport } from './routes/_authenticated/mes-annonces'
+import { Route as AuthenticatedMessagesRouteImport } from './routes/_authenticated/messages'
+import { Route as AuthenticatedPaiementRouteImport } from './routes/_authenticated/paiement'
+import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
+import { Route as AuthenticatedPublierRouteImport } from './routes/_authenticated/publier'
+import { Route as AnnonceIdRouteImport } from './routes/annonce.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccueilRoute = AccueilRouteImport.update({
+  id: '/accueil',
+  path: '/accueil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExplorerRoute = ExplorerRouteImport.update({
+  id: '/explorer',
+  path: '/explorer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavorisRoute = FavorisRouteImport.update({
+  id: '/favoris',
+  path: '/favoris',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeteoRoute = MeteoRouteImport.update({
+  id: '/meteo',
+  path: '/meteo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PanierRoute = PanierRouteImport.update({
+  id: '/panier',
+  path: '/panier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReelsRoute = ReelsRouteImport.update({
+  id: '/reels',
+  path: '/reels',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCooperativeRoute =
+  AuthenticatedCooperativeRouteImport.update({
+    id: '/cooperative',
+    path: '/cooperative',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMesAnnoncesRoute =
+  AuthenticatedMesAnnoncesRouteImport.update({
+    id: '/mes-annonces',
+    path: '/mes-annonces',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedMessagesRoute = AuthenticatedMessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPaiementRoute = AuthenticatedPaiementRouteImport.update({
+  id: '/paiement',
+  path: '/paiement',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPublierRoute = AuthenticatedPublierRouteImport.update({
+  id: '/publier',
+  path: '/publier',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AnnonceIdRoute = AnnonceIdRouteImport.update({
+  id: '/annonce/$id',
+  path: '/annonce/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/accueil': typeof AccueilRoute
+  '/admin': typeof AdminRoute
+  '/auth': typeof AuthRoute
+  '/explorer': typeof ExplorerRoute
+  '/favoris': typeof FavorisRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/meteo': typeof MeteoRoute
+  '/notifications': typeof NotificationsRoute
+  '/panier': typeof PanierRoute
+  '/reels': typeof ReelsRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/cooperative': typeof AuthenticatedCooperativeRoute
+  '/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
+  '/messages': typeof AuthenticatedMessagesRoute
+  '/paiement': typeof AuthenticatedPaiementRoute
+  '/profil': typeof AuthenticatedProfilRoute
+  '/publier': typeof AuthenticatedPublierRoute
+  '/annonce/$id': typeof AnnonceIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/accueil': typeof AccueilRoute
+  '/admin': typeof AdminRoute
+  '/auth': typeof AuthRoute
+  '/explorer': typeof ExplorerRoute
+  '/favoris': typeof FavorisRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/meteo': typeof MeteoRoute
+  '/notifications': typeof NotificationsRoute
+  '/panier': typeof PanierRoute
+  '/reels': typeof ReelsRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/cooperative': typeof AuthenticatedCooperativeRoute
+  '/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
+  '/messages': typeof AuthenticatedMessagesRoute
+  '/paiement': typeof AuthenticatedPaiementRoute
+  '/profil': typeof AuthenticatedProfilRoute
+  '/publier': typeof AuthenticatedPublierRoute
+  '/annonce/$id': typeof AnnonceIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/accueil': typeof AccueilRoute
+  '/admin': typeof AdminRoute
+  '/auth': typeof AuthRoute
+  '/explorer': typeof ExplorerRoute
+  '/favoris': typeof FavorisRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/meteo': typeof MeteoRoute
+  '/notifications': typeof NotificationsRoute
+  '/panier': typeof PanierRoute
+  '/reels': typeof ReelsRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/cooperative': typeof AuthenticatedCooperativeRoute
+  '/_authenticated/mes-annonces': typeof AuthenticatedMesAnnoncesRoute
+  '/_authenticated/messages': typeof AuthenticatedMessagesRoute
+  '/_authenticated/paiement': typeof AuthenticatedPaiementRoute
+  '/_authenticated/profil': typeof AuthenticatedProfilRoute
+  '/_authenticated/publier': typeof AuthenticatedPublierRoute
+  '/annonce/$id': typeof AnnonceIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/accueil'
+    | '/admin'
+    | '/auth'
+    | '/explorer'
+    | '/favoris'
+    | '/forgot-password'
+    | '/meteo'
+    | '/notifications'
+    | '/panier'
+    | '/reels'
+    | '/reset-password'
+    | '/cooperative'
+    | '/mes-annonces'
+    | '/messages'
+    | '/paiement'
+    | '/profil'
+    | '/publier'
+    | '/annonce/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/accueil'
+    | '/admin'
+    | '/auth'
+    | '/explorer'
+    | '/favoris'
+    | '/forgot-password'
+    | '/meteo'
+    | '/notifications'
+    | '/panier'
+    | '/reels'
+    | '/reset-password'
+    | '/cooperative'
+    | '/mes-annonces'
+    | '/messages'
+    | '/paiement'
+    | '/profil'
+    | '/publier'
+    | '/annonce/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/accueil'
+    | '/admin'
+    | '/auth'
+    | '/explorer'
+    | '/favoris'
+    | '/forgot-password'
+    | '/meteo'
+    | '/notifications'
+    | '/panier'
+    | '/reels'
+    | '/reset-password'
+    | '/_authenticated/cooperative'
+    | '/_authenticated/mes-annonces'
+    | '/_authenticated/messages'
+    | '/_authenticated/paiement'
+    | '/_authenticated/profil'
+    | '/_authenticated/publier'
+    | '/annonce/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AccueilRoute: typeof AccueilRoute
+  AdminRoute: typeof AdminRoute
+  AuthRoute: typeof AuthRoute
+  ExplorerRoute: typeof ExplorerRoute
+  FavorisRoute: typeof FavorisRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  MeteoRoute: typeof MeteoRoute
+  NotificationsRoute: typeof NotificationsRoute
+  PanierRoute: typeof PanierRoute
+  ReelsRoute: typeof ReelsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  AnnonceIdRoute: typeof AnnonceIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,21 +290,189 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accueil': {
+      id: '/accueil'
+      path: '/accueil'
+      fullPath: '/accueil'
+      preLoaderRoute: typeof AccueilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explorer': {
+      id: '/explorer'
+      path: '/explorer'
+      fullPath: '/explorer'
+      preLoaderRoute: typeof ExplorerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favoris': {
+      id: '/favoris'
+      path: '/favoris'
+      fullPath: '/favoris'
+      preLoaderRoute: typeof FavorisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/meteo': {
+      id: '/meteo'
+      path: '/meteo'
+      fullPath: '/meteo'
+      preLoaderRoute: typeof MeteoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/panier': {
+      id: '/panier'
+      path: '/panier'
+      fullPath: '/panier'
+      preLoaderRoute: typeof PanierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reels': {
+      id: '/reels'
+      path: '/reels'
+      fullPath: '/reels'
+      preLoaderRoute: typeof ReelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/cooperative': {
+      id: '/_authenticated/cooperative'
+      path: '/cooperative'
+      fullPath: '/cooperative'
+      preLoaderRoute: typeof AuthenticatedCooperativeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mes-annonces': {
+      id: '/_authenticated/mes-annonces'
+      path: '/mes-annonces'
+      fullPath: '/mes-annonces'
+      preLoaderRoute: typeof AuthenticatedMesAnnoncesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/messages': {
+      id: '/_authenticated/messages'
+      path: '/messages'
+      fullPath: '/messages'
+      preLoaderRoute: typeof AuthenticatedMessagesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/paiement': {
+      id: '/_authenticated/paiement'
+      path: '/paiement'
+      fullPath: '/paiement'
+      preLoaderRoute: typeof AuthenticatedPaiementRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/profil': {
+      id: '/_authenticated/profil'
+      path: '/profil'
+      fullPath: '/profil'
+      preLoaderRoute: typeof AuthenticatedProfilRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/publier': {
+      id: '/_authenticated/publier'
+      path: '/publier'
+      fullPath: '/publier'
+      preLoaderRoute: typeof AuthenticatedPublierRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/annonce/$id': {
+      id: '/annonce/$id'
+      path: '/annonce/$id'
+      fullPath: '/annonce/$id'
+      preLoaderRoute: typeof AnnonceIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCooperativeRoute: typeof AuthenticatedCooperativeRoute
+  AuthenticatedMesAnnoncesRoute: typeof AuthenticatedMesAnnoncesRoute
+  AuthenticatedMessagesRoute: typeof AuthenticatedMessagesRoute
+  AuthenticatedPaiementRoute: typeof AuthenticatedPaiementRoute
+  AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
+  AuthenticatedPublierRoute: typeof AuthenticatedPublierRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedCooperativeRoute: AuthenticatedCooperativeRoute,
+  AuthenticatedMesAnnoncesRoute: AuthenticatedMesAnnoncesRoute,
+  AuthenticatedMessagesRoute: AuthenticatedMessagesRoute,
+  AuthenticatedPaiementRoute: AuthenticatedPaiementRoute,
+  AuthenticatedProfilRoute: AuthenticatedProfilRoute,
+  AuthenticatedPublierRoute: AuthenticatedPublierRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AccueilRoute: AccueilRoute,
+  AdminRoute: AdminRoute,
+  AuthRoute: AuthRoute,
+  ExplorerRoute: ExplorerRoute,
+  FavorisRoute: FavorisRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  MeteoRoute: MeteoRoute,
+  NotificationsRoute: NotificationsRoute,
+  PanierRoute: PanierRoute,
+  ReelsRoute: ReelsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  AnnonceIdRoute: AnnonceIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
 
 import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
+import type { startInstance } from './start.ts'
 declare module '@tanstack/react-start' {
   interface Register {
     ssr: true
     router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
   }
 }
