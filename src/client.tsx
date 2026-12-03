@@ -1,6 +1,15 @@
-import { hydrateStart } from "@tanstack/react-start/client";
+import { StrictMode, startTransition } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { StartClient } from "@tanstack/react-start/client";
 
 // Point d'entrée client TanStack Start.
-// Hydrate le HTML rendu côté serveur par src/server.ts + src/routes/__root.tsx,
-// ou monte l'application en mode SPA côté client.
-hydrateStart();
+// Monte (ou hydrate) l'application React dans le document.
+// StartClient appelle hydrateStart() en interne et fournit le RouterProvider.
+startTransition(() => {
+  hydrateRoot(
+    document,
+    <StrictMode>
+      <StartClient />
+    </StrictMode>,
+  );
+});
