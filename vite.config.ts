@@ -17,7 +17,9 @@ export default defineConfig(({ mode }) => {
       tsConfigPaths({ projects: ["./tsconfig.json"] }),
       tailwindcss(),
       tanstackStart({
-        server: {},
+        server: {
+          entry: "./src/server.ts",
+        },
       }),
       isVercel ? nitro({ preset: "vercel" }) : null,
       viteReact(),
@@ -30,7 +32,7 @@ export default defineConfig(({ mode }) => {
         workbox: {
           globPatterns: ["**/*.{js,css,html,ico,png,jpg,jpeg,svg,webp,woff2}"],
           navigateFallback: "/",
-          navigateFallbackDenylist: [/^\/~oauth/, /^\/api\//],
+          navigateFallbackDenylist: [/^\/~oauth/, /^\/api\//, /^\/_manifest/, /^\/__tanstack/],
           cleanupOutdatedCaches: true,
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           runtimeCaching: [
