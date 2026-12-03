@@ -262,7 +262,7 @@ CREATE INDEX IF NOT EXISTS idx_messages_annonce_id ON public.messages(annonce_id
 CREATE INDEX IF NOT EXISTS idx_messages_sender_recipient ON public.messages(sender_id, recipient_id);
 CREATE INDEX IF NOT EXISTS idx_notifications_user_id ON public.notifications(user_id);
 CREATE INDEX IF NOT EXISTS idx_favorites_user_id ON public.favorites(user_id);
-CREATE INDEX IF NOT EXISTS idx_user_roles_user_id ON public.user_roles(user_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_user_roles_user_id_key ON public.user_roles(user_id);
 
 -- 5. RLS
 ALTER TABLE public.annonces ENABLE ROW LEVEL SECURITY;
